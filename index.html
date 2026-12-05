@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ---------- Tokens (autumn palette) ---------- */
+/* ---------- Tokens (winter palette) ---------- */
 :root{
-  --sky:#FFDDB8;              /* warm peach day sky */
+  --sky:#BBD9F0;              /* crisp icy day sky */
   --strawberry:#FF8FB1;
-  --maple:#E8832A;            /* orange side of the progress bar */
+  --maple:#5B9BD5;            /* icy blue side of the progress bar */
   --kinako:#FFD84D;
   --rice:#FFFDF5;
   --ink:#4A3423;
@@ -24,7 +24,10 @@
   --mochi-apricot:#FFCB9A;
 
   /* Sun in the corner (day) */
-  --glow:radial-gradient(circle at 88% 6%,rgba(255,216,77,.8) 0,rgba(255,216,77,.28) 14%,transparent 34%);
+  --glow:radial-gradient(circle at 88% 6%,rgba(255,236,150,.75) 0,rgba(255,236,150,.25) 14%,transparent 34%);
+
+  /* Tree line */
+  --tree1:#3F7F62; --tree2:#8DB8B0; --trunk:#6B4A35; --snow:#FFFFFF; --snow2:#E6F1FA;
 
   --display:"Quicksand","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
   --body:"Quicksand",ui-rounded,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;
@@ -39,12 +42,14 @@
     --soft:rgba(255,248,231,.8); --tile-text:#4A3423;
     /* Moon in the corner (night) */
     --glow:radial-gradient(circle at 88% 6%,#FFF8E7 0,#FFF8E7 3.5%,rgba(255,248,231,.28) 4.6%,rgba(190,210,255,.14) 15%,transparent 32%);
+    --tree1:#24453F; --tree2:#3A4E6A; --trunk:#2A2238; --snow:#DCE3F5; --snow2:#9AA6C8;
   }
 }
 :root[data-theme="dark"]{
   --bg:#3B3A5E; --rice:#FFF6DA; --ink:#FFF8E7; --line:#25233F;
   --soft:rgba(255,248,231,.8); --tile-text:#4A3423;
   --glow:radial-gradient(circle at 88% 6%,#FFF8E7 0,#FFF8E7 3.5%,rgba(255,248,231,.28) 4.6%,rgba(190,210,255,.14) 15%,transparent 32%);
+    --tree1:#24453F; --tree2:#3A4E6A; --trunk:#2A2238; --snow:#DCE3F5; --snow2:#9AA6C8;
 }
 
 *,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
@@ -58,6 +63,7 @@ body{
   place-items:center;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
+  padding-bottom:clamp(60px,12vh,130px);
 }
 /* Sun by day, moon by night */
 body::before{
@@ -121,7 +127,7 @@ h1{
 .mochi--pink .bird{transform:scaleX(-1)}
 
 /* Bounce lives on its own wrapper */
-.squish{display:block;transform-origin:50% 100%;animation:squish 2.4s ease-in-out infinite}
+.squish{position:relative;display:block;transform-origin:50% 100%;animation:squish 2.4s ease-in-out infinite}
 .mochi--green .squish{animation-delay:-1.2s}
 .squish.boop{animation:boop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes squish{
@@ -192,25 +198,47 @@ h1{
 }
 .message:empty{visibility:hidden}
 
-/* ---------- Falling autumn leaves ---------- */
+/* ---------- Falling snow ---------- */
 .faller{
-  position:fixed;top:-30px;z-index:0;pointer-events:none;
+  position:fixed;top:-20px;z-index:0;pointer-events:none;
+  width:var(--size,8px);height:var(--size,8px);border-radius:50%;
+  background:#fff;opacity:var(--o,.9);
+  box-shadow:0 0 6px rgba(255,255,255,.8),0 0 2px rgba(70,110,160,.45);
   animation:fall linear infinite;
 }
-.faller.leaf{
-  width:16px;height:11px;background:var(--c,#D2691E);
-  border-radius:80% 0 80% 0;opacity:.85;
-}
-.faller.maple{
-  width:24px;height:24px;background:var(--c,#C0392B);opacity:.9;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.2 4.6 3.3-1.2-1 5.2 4.3-2.3-1.2 4.6 3.4 1.1-6.3 3.7.9 4.8-5.6-2.3-5.6 2.3.9-4.8L1.5 12.8l3.4-1.1-1.2-4.6 4.3 2.3-1-5.2 3.3 1.2z'/%3E%3Crect x='11' y='18' width='2' height='5'/%3E%3C/svg%3E") center/contain no-repeat;
-          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.2 4.6 3.3-1.2-1 5.2 4.3-2.3-1.2 4.6 3.4 1.1-6.3 3.7.9 4.8-5.6-2.3-5.6 2.3.9-4.8L1.5 12.8l3.4-1.1-1.2-4.6 4.3 2.3-1-5.2 3.3 1.2z'/%3E%3Crect x='11' y='18' width='2' height='5'/%3E%3C/svg%3E") center/contain no-repeat;
-}
 @keyframes fall{
-  25%{transform:translate(calc(var(--dx,60px) * .5),27vh) rotate(140deg)}
-  50%{transform:translate(calc(var(--dx,60px) * -.2),55vh) rotate(270deg)}
-  to{transform:translate(var(--dx,60px),110vh) rotate(540deg)}
+  25%{transform:translate(calc(var(--dx,40px) * .5),27vh)}
+  50%{transform:translate(calc(var(--dx,40px) * -.3),55vh)}
+  75%{transform:translate(calc(var(--dx,40px) * .4),82vh)}
+  to{transform:translate(var(--dx,40px),110vh)}
 }
+
+/* ---------- Santa hats ---------- */
+.bird{position:relative}
+/* Hat lives inside the bird glyph, so em = emoji size and it scales with it.
+   The blue bird's glyph is mirrored, so its hat mirrors with it automatically. */
+.hat{
+  position:absolute;pointer-events:none;
+  width:var(--hs,.74em);
+  left:var(--hx);top:var(--hy);
+  transform:rotate(var(--hr,0deg));
+}
+.hat svg{display:block;width:100%;height:auto;overflow:visible}
+.mochi--pink  .hat{--hx:.35em;--hy:-.26em;--hr:4deg}
+.mochi--green .hat{--hx:.35em;--hy:-.26em;--hr:4deg}
+
+/* ---------- Christmas tree line ---------- */
+.treeline{
+  position:fixed;left:0;bottom:0;z-index:0;pointer-events:none;
+  width:100%;height:clamp(90px,17vh,180px);
+}
+.treeline .t1{fill:var(--tree1);stroke:var(--tree1);stroke-width:5;stroke-linejoin:round}
+.treeline .t2{fill:var(--tree2);stroke:var(--tree2);stroke-width:5;stroke-linejoin:round}
+.treeline .trunk{fill:var(--trunk)}
+.treeline .dust{fill:none;stroke:var(--snow);stroke-width:3.5;stroke-linecap:round;opacity:.9}
+.treeline .ground{fill:var(--snow)}
+.treeline .ground2{fill:var(--snow2)}
+.treeline .star{fill:var(--kinako);stroke:var(--kinako);stroke-width:2;stroke-linejoin:round}
 
 /* ---------- Sparkles on tap ---------- */
 .spark{
@@ -235,6 +263,8 @@ h1{
 </head>
 <body>
 
+<svg class="treeline" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="32.0" y="137.2" width="5.4" height="6.0" rx="2" class="trunk"/><path d="M34.7 108.7L53.2 137.2L16.3 137.2Z" class="t2"/><path d="M19.6 136.2Q34.7 133.7 49.8 136.2" class="dust"/><path d="M34.7 94.4L49.1 121.8L20.3 121.8Z" class="t2"/><path d="M22.9 120.8Q34.7 118.2 46.5 120.8" class="dust"/><path d="M34.7 82.5L45.0 106.3L24.4 106.3Z" class="t2"/><path d="M26.2 105.3Q34.7 102.7 43.2 105.3" class="dust"/><rect x="152.0" y="137.4" width="5.1" height="5.7" rx="2" class="trunk"/><path d="M154.5 110.0L172.3 137.4L136.8 137.4Z" class="t2"/><path d="M140.0 136.4Q154.5 134.0 169.1 136.4" class="dust"/><path d="M154.5 96.3L168.4 122.6L140.7 122.6Z" class="t2"/><path d="M143.2 121.6Q154.5 119.1 165.9 121.6" class="dust"/><path d="M154.5 84.8L164.5 107.7L144.6 107.7Z" class="t2"/><path d="M146.4 106.7Q154.5 104.3 162.7 106.7" class="dust"/><rect x="248.1" y="136.7" width="5.9" height="6.6" rx="2" class="trunk"/><path d="M251.1 105.1L271.5 136.7L230.6 136.7Z" class="t2"/><path d="M234.3 135.7Q251.1 132.8 267.8 135.7" class="dust"/><path d="M251.1 89.2L267.0 119.6L235.1 119.6Z" class="t2"/><path d="M238.0 118.6Q251.1 115.6 264.2 118.6" class="dust"/><path d="M251.1 76.0L262.5 102.4L239.6 102.4Z" class="t2"/><path d="M241.7 101.4Q251.1 98.5 260.5 101.4" class="dust"/><rect x="363.6" y="136.4" width="6.3" height="7.0" rx="2" class="trunk"/><path d="M366.7 102.7L388.5 136.4L345.0 136.4Z" class="t2"/><path d="M348.9 135.4Q366.7 132.2 384.6 135.4" class="dust"/><path d="M366.7 85.8L383.7 118.1L349.8 118.1Z" class="t2"/><path d="M352.8 117.1Q366.7 113.9 380.7 117.1" class="dust"/><path d="M366.7 71.8L378.9 99.9L354.5 99.9Z" class="t2"/><path d="M356.7 98.9Q366.7 95.7 376.7 98.9" class="dust"/><rect x="523.1" y="136.6" width="6.1" height="6.8" rx="2" class="trunk"/><path d="M526.1 103.9L547.2 136.6L505.0 136.6Z" class="t2"/><path d="M508.8 135.6Q526.1 132.5 543.4 135.6" class="dust"/><path d="M526.1 87.6L542.6 118.9L509.7 118.9Z" class="t2"/><path d="M512.6 117.9Q526.1 114.8 539.6 117.9" class="dust"/><path d="M526.1 74.0L537.9 101.2L514.3 101.2Z" class="t2"/><path d="M516.4 100.2Q526.1 97.1 535.8 100.2" class="dust"/><rect x="664.5" y="137.4" width="5.2" height="5.8" rx="2" class="trunk"/><path d="M667.1 109.7L685.0 137.4L649.2 137.4Z" class="t2"/><path d="M652.4 136.4Q667.1 133.9 681.8 136.4" class="dust"/><path d="M667.1 95.8L681.1 122.4L653.1 122.4Z" class="t2"/><path d="M655.7 121.4Q667.1 118.9 678.5 121.4" class="dust"/><path d="M667.1 84.3L677.1 107.4L657.1 107.4Z" class="t2"/><path d="M658.9 106.4Q667.1 103.9 675.3 106.4" class="dust"/><rect x="794.1" y="135.6" width="7.2" height="8.0" rx="2" class="trunk"/><path d="M797.7 97.3L822.5 135.6L773.0 135.6Z" class="t2"/><path d="M777.4 134.6Q797.7 130.8 818.0 134.6" class="dust"/><path d="M797.7 78.2L817.0 114.9L778.4 114.9Z" class="t2"/><path d="M781.9 113.9Q797.7 110.1 813.6 113.9" class="dust"/><path d="M797.7 62.2L811.6 94.1L783.9 94.1Z" class="t2"/><path d="M786.4 93.1Q797.7 89.3 809.1 93.1" class="dust"/><rect x="915.9" y="137.1" width="5.6" height="6.2" rx="2" class="trunk"/><path d="M918.7 107.4L937.8 137.1L899.6 137.1Z" class="t2"/><path d="M903.0 136.1Q918.7 133.4 934.4 136.1" class="dust"/><path d="M918.7 92.6L933.6 121.0L903.8 121.0Z" class="t2"/><path d="M906.5 120.0Q918.7 117.3 930.9 120.0" class="dust"/><path d="M918.7 80.3L929.4 105.0L908.0 105.0Z" class="t2"/><path d="M909.9 104.0Q918.7 101.3 927.5 104.0" class="dust"/><rect x="1030.1" y="135.3" width="7.5" height="8.3" rx="2" class="trunk"/><path d="M1033.8 95.3L1059.7 135.3L1008.0 135.3Z" class="t2"/><path d="M1012.6 134.3Q1033.8 130.3 1055.0 134.3" class="dust"/><path d="M1033.8 75.3L1054.0 113.6L1013.6 113.6Z" class="t2"/><path d="M1017.3 112.6Q1033.8 108.6 1050.4 112.6" class="dust"/><path d="M1033.8 58.6L1048.3 91.9L1019.3 91.9Z" class="t2"/><path d="M1021.9 90.9Q1033.8 86.9 1045.7 90.9" class="dust"/><rect x="1149.3" y="136.6" width="6.0" height="6.7" rx="2" class="trunk"/><path d="M1152.3 104.5L1173.1 136.6L1131.6 136.6Z" class="t2"/><path d="M1135.3 135.6Q1152.3 132.6 1169.3 135.6" class="dust"/><path d="M1152.3 88.5L1168.5 119.3L1136.1 119.3Z" class="t2"/><path d="M1139.0 118.3Q1152.3 115.2 1165.6 118.3" class="dust"/><path d="M1152.3 75.1L1163.9 101.9L1140.7 101.9Z" class="t2"/><path d="M1142.8 100.9Q1152.3 97.8 1161.8 100.9" class="dust"/><path d="M0 146Q300 132 600 144T1200 140V170H0Z" class="ground2"/><rect x="84.6" y="140.5" width="10.7" height="11.9" rx="2" class="trunk"/><path d="M90.0 83.3L126.9 140.5L53.1 140.5Z" class="t1"/><path d="M59.7 139.5Q90.0 133.3 120.3 139.5" class="dust"/><path d="M90.0 54.8L118.8 109.5L61.2 109.5Z" class="t1"/><path d="M66.4 108.5Q90.0 102.4 113.6 108.5" class="dust"/><path d="M90.0 30.9L110.7 78.6L69.3 78.6Z" class="t1"/><path d="M73.1 77.6Q90.0 71.4 106.9 77.6" class="dust"/><rect x="201.3" y="143.5" width="7.4" height="8.2" rx="2" class="trunk"/><path d="M205.0 104.2L230.4 143.5L179.6 143.5Z" class="t1"/><path d="M184.2 142.5Q205.0 138.5 225.8 142.5" class="dust"/><path d="M205.0 84.5L224.8 122.2L185.2 122.2Z" class="t1"/><path d="M188.8 121.2Q205.0 117.3 221.2 121.2" class="dust"/><path d="M205.0 68.1L219.2 100.9L190.8 100.9Z" class="t1"/><path d="M193.3 99.9Q205.0 96.0 216.7 99.9" class="dust"/><rect x="314.9" y="140.9" width="10.3" height="11.4" rx="2" class="trunk"/><path d="M320.0 86.0L355.4 140.9L284.6 140.9Z" class="t1"/><path d="M290.9 139.9Q320.0 134.0 349.1 139.9" class="dust"/><path d="M320.0 58.5L347.6 111.1L292.4 111.1Z" class="t1"/><path d="M297.3 110.1Q320.0 104.3 342.7 110.1" class="dust"/><path d="M320.0 35.7L339.8 81.4L300.2 81.4Z" class="t1"/><path d="M303.7 80.4Q320.0 74.5 336.3 80.4" class="dust"/><rect x="450.9" y="142.7" width="8.2" height="9.2" rx="2" class="trunk"/><path d="M455.0 98.7L483.4 142.7L426.6 142.7Z" class="t1"/><path d="M431.7 141.7Q455.0 137.2 478.3 141.7" class="dust"/><path d="M455.0 76.7L477.1 118.9L432.9 118.9Z" class="t1"/><path d="M436.8 117.9Q455.0 113.4 473.2 117.9" class="dust"/><path d="M455.0 58.4L470.9 95.0L439.1 95.0Z" class="t1"/><path d="M442.0 94.0Q455.0 89.6 468.0 94.0" class="dust"/><rect x="614.1" y="139.4" width="11.9" height="13.2" rx="2" class="trunk"/><path d="M620.0 76.1L660.9 139.4L579.1 139.4Z" class="t1"/><path d="M586.4 138.4Q620.0 131.5 653.6 138.4" class="dust"/><path d="M620.0 44.4L651.9 105.1L588.1 105.1Z" class="t1"/><path d="M593.8 104.1Q620.0 97.2 646.2 104.1" class="dust"/><path d="M620.0 18.0L642.9 70.8L597.1 70.8Z" class="t1"/><path d="M601.2 69.8Q620.0 62.9 638.8 69.8" class="dust"/><rect x="736.2" y="143.2" width="7.6" height="8.5" rx="2" class="trunk"/><path d="M740.0 102.6L766.3 143.2L713.7 143.2Z" class="t1"/><path d="M718.5 142.2Q740.0 138.1 761.5 142.2" class="dust"/><path d="M740.0 82.2L760.5 121.2L719.5 121.2Z" class="t1"/><path d="M723.2 120.2Q740.0 116.1 756.8 120.2" class="dust"/><path d="M740.0 65.3L754.7 99.2L725.3 99.2Z" class="t1"/><path d="M727.9 98.2Q740.0 94.1 752.1 98.2" class="dust"/><rect x="875.8" y="142.6" width="8.3" height="9.2" rx="2" class="trunk"/><path d="M880.0 98.3L908.6 142.6L851.4 142.6Z" class="t1"/><path d="M856.5 141.6Q880.0 137.1 903.5 141.6" class="dust"/><path d="M880.0 76.1L902.3 118.6L857.7 118.6Z" class="t1"/><path d="M861.7 117.6Q880.0 113.1 898.3 117.6" class="dust"/><path d="M880.0 57.7L896.0 94.6L864.0 94.6Z" class="t1"/><path d="M866.9 93.6Q880.0 89.1 893.1 93.6" class="dust"/><rect x="984.9" y="141.0" width="10.1" height="11.3" rx="2" class="trunk"/><path d="M990.0 86.9L1024.9 141.0L955.1 141.0Z" class="t1"/><path d="M961.4 140.0Q990.0 134.2 1018.6 140.0" class="dust"/><path d="M990.0 59.9L1017.2 111.7L962.8 111.7Z" class="t1"/><path d="M967.7 110.7Q990.0 104.9 1012.3 110.7" class="dust"/><path d="M990.0 37.4L1009.6 82.4L970.4 82.4Z" class="t1"/><path d="M974.0 81.4Q990.0 75.7 1006.0 81.4" class="dust"/><rect x="1106.1" y="143.0" width="7.9" height="8.7" rx="2" class="trunk"/><path d="M1110.0 101.2L1137.0 143.0L1083.0 143.0Z" class="t1"/><path d="M1087.8 142.0Q1110.0 137.8 1132.2 142.0" class="dust"/><path d="M1110.0 80.2L1131.1 120.3L1088.9 120.3Z" class="t1"/><path d="M1092.7 119.3Q1110.0 115.1 1127.3 119.3" class="dust"/><path d="M1110.0 62.8L1125.1 97.7L1094.9 97.7Z" class="t1"/><path d="M1097.6 96.7Q1110.0 92.4 1122.4 96.7" class="dust"/><path d="M620 6l3.2 6.6 7.2 1-5.2 5 1.3 7.2-6.5-3.4-6.5 3.4 1.3-7.2-5.2-5 7.2-1z" class="star"/><path d="M0 156Q250 144 520 154T1200 150V170H0Z" class="ground"/></svg>
+
 <main>
   <h1>Mochipochi countdown</h1>
 
@@ -244,11 +274,11 @@ h1{
     <div class="hearts" id="hearts" aria-hidden="true"><span>💕</span><span>💗</span><span>💕</span></div>
 
     <button class="mochi mochi--pink" type="button" aria-label="Pajarito azul">
-      <span class="squish"><span class="bird">🐦</span></span>
+      <span class="squish"><span class="bird">🐦<span class="hat"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M16 62C18 36 36 14 60 12C80 10 96 24 98 42C99 48 98 53 97 56C93 49 87 43 80 42C81 48 81 55 80 62Z" fill="#D42A3A" stroke="#8E1424" stroke-width="2.5" stroke-linejoin="round"/><path d="M80 42C87 43 93 49 97 56C99 51 99 46 98 42C93 39 86 40 80 42Z" fill="#A81C2C"/><path d="M27 50C29 37 38 26 50 21" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/><path d="M14 64Q48 52 84 64" fill="none" stroke="#9FB2C6" stroke-width="18" stroke-linecap="round"/><path d="M14 64Q48 52 84 64" fill="none" stroke="#fff" stroke-width="14.5" stroke-linecap="round"/><path d="M19 68Q48 59 79 68" fill="none" stroke="#E3EBF3" stroke-width="4" stroke-linecap="round"/><circle cx="98" cy="58" r="8.5" fill="#fff" stroke="#9FB2C6" stroke-width="1.8"/><circle cx="95.5" cy="55.5" r="2.5" fill="#E3EBF3"/></svg></span></span></span>
     </button>
 
     <button class="mochi mochi--green" type="button" aria-label="Pollito amarillo">
-      <span class="squish"><span class="bird">🐤</span></span>
+      <span class="squish"><span class="bird">🐤<span class="hat"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M16 62C18 36 36 14 60 12C80 10 96 24 98 42C99 48 98 53 97 56C93 49 87 43 80 42C81 48 81 55 80 62Z" fill="#D42A3A" stroke="#8E1424" stroke-width="2.5" stroke-linejoin="round"/><path d="M80 42C87 43 93 49 97 56C99 51 99 46 98 42C93 39 86 40 80 42Z" fill="#A81C2C"/><path d="M27 50C29 37 38 26 50 21" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/><path d="M14 64Q48 52 84 64" fill="none" stroke="#9FB2C6" stroke-width="18" stroke-linecap="round"/><path d="M14 64Q48 52 84 64" fill="none" stroke="#fff" stroke-width="14.5" stroke-linecap="round"/><path d="M19 68Q48 59 79 68" fill="none" stroke="#E3EBF3" stroke-width="4" stroke-linecap="round"/><circle cx="98" cy="58" r="8.5" fill="#fff" stroke="#9FB2C6" stroke-width="1.8"/><circle cx="95.5" cy="55.5" r="2.5" fill="#E3EBF3"/></svg></span></span></span>
     </button>
   </div>
 
@@ -387,7 +417,7 @@ h1{
   });
 
   // ---- Tap a mochi ----
-  const COLORS = ["#EF6F8F", "#E8832A", "#E9C889", "#FFC7D5"];
+  const COLORS = ["#D7263D", "#5B9BD5", "#FFFFFF", "#FFC7D5"];
   document.querySelectorAll(".mochi").forEach(btn => {
     const body = btn.querySelector(".squish");
     body.addEventListener("animationend", e => {
@@ -414,17 +444,17 @@ h1{
     });
   });
 
-  // ---- Autumn leaves drifting down ----
+  // ---- Snow drifting down ----
   if (!reduceMotion) {
-    const AUTUMN = ["#D2691E", "#C0392B", "#E67E22", "#F1A82B", "#8B4513", "#B7410E"];
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 60; i++) {
       const f = document.createElement("span");
-      f.className = "faller " + (i % 2 ? "leaf" : "maple");
+      f.className = "faller";
       f.style.left = Math.random() * 100 + "vw";
-      f.style.animationDuration = 11 + Math.random() * 10 + "s";
+      f.style.animationDuration = 9 + Math.random() * 12 + "s";
       f.style.animationDelay = -Math.random() * 20 + "s";
-      f.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
-      f.style.setProperty("--c", AUTUMN[Math.floor(Math.random() * AUTUMN.length)]);
+      f.style.setProperty("--dx", (Math.random() * 100 - 50) + "px");
+      f.style.setProperty("--size", 3 + Math.random() * 7 + "px");
+      f.style.setProperty("--o", (.6 + Math.random() * .4).toFixed(2));
       document.body.appendChild(f);
     }
   }
