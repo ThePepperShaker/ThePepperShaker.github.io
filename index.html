@@ -226,6 +226,10 @@ h1{
 .hat svg{display:block;width:100%;height:auto;overflow:visible}
 .mochi--pink  .hat{--hx:.35em;--hy:-.26em;--hr:4deg}
 .mochi--green .hat{--hx:.35em;--hy:-.26em;--hr:4deg}
+/* Windows draws these emoji as flat, full-body birds (head top-left, not a big round head),
+   so the hats need their own size and spot there. "win" is set on <html> by the script. */
+.win .mochi--pink  .hat{--hs:.46em;--hx:.25em;--hy:-.14em;--hr:2deg}
+.win .mochi--green .hat{--hs:.52em;--hx:.23em;--hy:-.11em;--hr:4deg}
 
 /* ---------- Christmas tree line ---------- */
 .treeline{
@@ -299,6 +303,11 @@ h1{
 <script>
 (() => {
   "use strict";
+
+  // ---- Windows draws the bird emoji differently, so the hats get their own placement there ----
+  if (/Windows/i.test(navigator.userAgentData?.platform || navigator.userAgent)) {
+    document.documentElement.classList.add("win");
+  }
 
   // ---- Day / night by local time (6:00-18:00 = day). Delete this block to follow the device setting instead. ----
   const applyTheme = () => {
